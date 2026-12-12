@@ -39,6 +39,8 @@ export function Navbar({ session }: NavbarProps) {
     }
   }
 
+  if (pathname === "/login") return null;
+
   const navLinks = [
     { href: "/katalog", label: "Katalog Buku", icon: BookOpen, show: true },
     {
