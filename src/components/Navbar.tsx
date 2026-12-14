@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -26,6 +26,11 @@ export function Navbar({ session }: NavbarProps) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("loginViewport", pathname === "/login");
+    return () => document.body.classList.remove("loginViewport");
+  }, [pathname]);
 
   async function handleLogout() {
     setLoggingOut(true);

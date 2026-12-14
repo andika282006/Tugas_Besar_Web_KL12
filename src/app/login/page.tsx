@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, BookOpen, Eye, EyeOff, LogIn } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  BookOpen,
+  Eye,
+  EyeOff,
+  LogIn,
+} from "lucide-react";
 import { loginSchema, formatZodErrors } from "@/lib/validators";
 import styles from "./login.module.css";
 
@@ -265,12 +272,13 @@ export default function LoginPage() {
   const entryClass = (direction: string) => (
     introComplete ? "" : `${styles.isEntering} ${direction}`
   );
+  const emailComplete = loginSchema.shape.email.safeParse(email).success;
 
   return (
     <div className={styles.page}>
       <div className={styles.shell}>
         <section
-          className={`${styles.artPanel} ${passwordActive ? styles.isPassword : ""}`}
+          className={`${styles.artPanel} ${emailComplete && !passwordActive ? styles.isEmailReady : ""} ${passwordActive ? styles.isPassword : ""}`}
           aria-label="Ilustrasi doodle animasi"
         >
           <div className={styles.brand}>
@@ -326,6 +334,8 @@ export default function LoginPage() {
               <path className={styles.normalFace} d="M226 165q12 11 25-1" fill="none" stroke="#38256c" strokeWidth="3.3" strokeLinecap="round" />
               <path className={styles.passwordFace} d="M207 127q9 2 18-3m22-1q9 2 18-3" fill="none" stroke="#38256c" strokeWidth="3" strokeLinecap="round" />
               <path className={styles.passwordFace} d="M227 169q11-8 22 1" fill="none" stroke="#38256c" strokeWidth="3.3" strokeLinecap="round" />
+              <path className={styles.emailFace} d="M207 119q9-8 18-2m22-1q9-7 18 0" fill="none" stroke="#38256c" strokeWidth="3" strokeLinecap="round" />
+              <ellipse className={styles.emailFace} cx="239" cy="166" rx="5" ry="7" fill="#38256c" />
               <circle cx="191" cy="176" r="3" fill="#ffb5a0" opacity=".8" />
               <circle cx="273" cy="176" r="3" fill="#ffb5a0" opacity=".8" />
             </g>
@@ -349,6 +359,8 @@ export default function LoginPage() {
               <ellipse className={styles.normalFace} cx="311" cy="251" rx="5" ry="6" fill="#f3a18e" stroke="#1d1b22" strokeWidth="2.5" />
               <path className={styles.passwordFace} d="M285 208q8 5 16 1m20 1q8-5 16-1" fill="none" stroke="#18161d" strokeWidth="3" strokeLinecap="round" />
               <path className={styles.passwordFace} d="M302 252q9-4 18 0" fill="none" stroke="#f3a18e" strokeWidth="3" strokeLinecap="round" />
+              <path className={styles.emailFace} d="M285 201q8-7 16-2m20-1q8-6 16 1" fill="none" stroke="#18161d" strokeWidth="3" strokeLinecap="round" />
+              <ellipse className={styles.emailFace} cx="311" cy="251" rx="6" ry="8" fill="#f3a18e" stroke="#1d1b22" strokeWidth="2.5" />
             </g>
 
             <g
@@ -365,6 +377,8 @@ export default function LoginPage() {
               <path className={styles.normalFace} d="M397 225q11 13 22 0" fill="none" stroke="#51411b" strokeWidth="3.3" strokeLinecap="round" />
               <path className={styles.passwordFace} d="M370 183q8 5 16 1" fill="none" stroke="#6b5014" strokeWidth="3" strokeLinecap="round" />
               <path className={styles.passwordFace} d="M399 229q9-4 18 0" fill="none" stroke="#51411b" strokeWidth="3.3" strokeLinecap="round" />
+              <path className={styles.emailFace} d="M369 176q8-7 16-2" fill="none" stroke="#6b5014" strokeWidth="3" strokeLinecap="round" />
+              <ellipse className={styles.emailFace} cx="408" cy="229" rx="5" ry="7" fill="#51411b" />
               <circle cx="364" cy="220" r="4" fill="#fa9a87" opacity=".7" />
             </g>
 
@@ -390,6 +404,8 @@ export default function LoginPage() {
               <circle className={styles.normalFace} cx="211" cy="294" r="5" fill="#ffae9a" opacity=".7" />
               <path className={styles.passwordFace} d="M153 267q8 4 16 0m17 0q8 4 16 0" fill="none" stroke="#71351f" strokeWidth="2.8" strokeLinecap="round" />
               <path className={styles.passwordFace} d="M172 304q8-8 16 0" fill="none" stroke="#602d24" strokeWidth="3" strokeLinecap="round" />
+              <path className={styles.emailFace} d="M153 259q8-7 16-2m17-2q8-7 16-1" fill="none" stroke="#71351f" strokeWidth="2.8" strokeLinecap="round" />
+              <ellipse className={styles.emailFace} cx="180" cy="304" rx="5" ry="7" fill="#602d24" />
             </g>
 
             <g transform="translate(417 98)">
@@ -405,6 +421,11 @@ export default function LoginPage() {
 
         <section className={styles.formPanel} aria-labelledby="login-title">
           <div className={styles.formContent}>
+            <Link className={styles.backLink} href="/">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Kembali
+            </Link>
+
             <div className={`${styles.brand} ${styles.mobileBrand}`}>
               <span className={styles.brandMark} aria-hidden="true">
                 <BookOpen size={19} strokeWidth={1.8} />

@@ -9,3 +9,18 @@
       sans-serif;
   }
 }
+
+body.loginViewport {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.loginViewport > main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.loginViewport > footer {
+  display: none;
+}
